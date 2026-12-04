@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IT Asset Manager - Quản lý Thiết bị Laptop & PC</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div>
+        <h1>💻 IT Asset Manager</h1>
+        <p class="subtitle">Hệ thống quản lý & bàn giao tài sản phần cứng (Laptop, PC, Monitor)</p>
+      </div>
+      <div class="header-actions">
+        <button id="btnExport" class="btn btn-secondary">📤 Xuất CSV</button>
+        <label for="importFile" class="btn btn-secondary">📥 Nhập CSV</label>
+        <input type="file" id="importFile" accept=".csv" hidden />
+        <button id="btnOpenModal" class="btn btn-primary">+ Thêm thiết bị</button>
+      </div>
+    </header>
+
+    <!-- Thống kê tổng quan -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-label">Tổng thiết bị</span>
+        <strong class="stat-value" id="statTotal">0</strong>
+      </div>
+      <div class="stat-card status-in-use">
+        <span class="stat-label">Đang sử dụng</span>
+        <strong class="stat-value" id="statInUse">0</strong>
+      </div>
+      <div class="stat-card status-available">
+        <span class="stat-label">Sẵn sàng (Trong kho)</span>
+        <strong class="stat-value" id="statAvailable">0</strong>
+      </div>
+      <div class="stat-card status-repair">
+        <span class="stat-label">Bảo trì / Hỏng</span>
+        <strong class="stat-value" id="statRepair">0</strong>
+      </div>
+    </section>
+
+    <!-- Bộ lọc & Tìm kiếm -->
+    <section class="toolbar">
+      <input
+        type="text"
+        id="searchInput"
+        class="input-control"
+        placeholder="🔍 Tìm theo Mã tài sản, Tên máy, Serial Number, Người dùng..."
+      />
+      <select id="filterType" class="input-control">
+        <option value="ALL">Tất cả loại thiết bị</option>
+        <option value="Laptop">Laptop</option>
+        <option value="PC">PC / Workstation</option>
+        <option value="Monitor">Màn hình</option>
+        <option value="Other">Thiết bị khác</option>
+      </select>
+      <select id="filterStatus" class="input-control">
+        <option value="ALL">Tất cả trạng thái</option>
+        <option value="Đang sử dụng">Đang sử dụng</option>
+        <option value="Sẵn sàng">Sẵn sàng</option>
+        <option value="Bảo trì">Bảo trì / Hỏng</option>
+      </select>
+    </section>
+
+    <!-- Bảng dữ liệu -->
+    <section class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Mã TS</th>
+            <th>Loại</th>
+            <th>Tên thiết bị / Model</th>
+            <th>Serial / Service Tag</th>
+            <th>Cấu hình tóm tắt</th>
+            <th>Người sử dụng / Phòng ban</th>
+            <th>Trạng thái</th>
+            <th>Thao tác</th>
+          </tr>
+        </thead>
+        <tbody id="assetTableBody">
+          <!-- Dữ liệu được render bởi JS -->
+        </tbody>
+      </table>
+      <div id="emptyState" class="empty-state hidden">
+        Không tìm thấy thiết bị nào phù hợp. Hãy bấm <strong>"+ Thêm thiết bị"</strong> để bắt đầu.
+      </div>
+    </section>
+  </div>
+
+  <!-- Modal Thêm / Sửa thiết bị -->
+  <div id="assetModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modalTitle">Thêm thiết bị mới</h2>
+        <button id="btnCloseModal" class="close-btn">&times;</button>
+      </div>
+      <form id="assetForm">
+        <input type="hidden" id="assetId" />
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="assetTag">Mã tài sản *</label>
+            <input type="text" id="assetTag" required placeholder="VD: IT-LAP-001" />
+          </div>
+          <div class="form-group">
+            <label for="assetType">Loại thiết bị *</label>
+            <select id="assetType" required>
+              <option value="Laptop">Laptop</option>
+              <option value="PC">PC / Workstation</option>
+              <option value="Monitor">Màn hình</option>
+              <option value="Other">Thiết bị khác</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="assetModel">Model / Hãng *</label>
+            <input type="text" id="assetModel" required placeholder="VD: Dell Latitude 5440" />
+          </div>
+          <div class="form-group">
+            <label for="assetSerial">Serial / Service Tag *</label>
+            <input type="text" id="assetSerial" required placeholder="VD: 8H92K13" />
+          </div>
+          <div class="form-group full-width">
+            <label for="assetSpecs">Cấu hình (CPU / RAM / SSD / OS)</label>
+            <input type="text" id="assetSpecs" placeholder="VD: Core i5-1335U / 16GB / 512GB NVMe / Win 11 Pro" />
+          </div>
+          <div class="form-group">
+            <label for="assetUser">Người đang giữ / Phòng ban</label>
+            <input type="text" id="assetUser" placeholder="VD: Nguyễn Văn A - Kế toán" />
+          </div>
+          <div class="form-group">
+            <label for="assetStatus">Trạng thái *</label>
+            <select id="assetStatus" required>
+              <option value="Đang sử dụng">Đang sử dụng</option>
+              <option value="Sẵn sàng">Sẵn sàng</option>
+              <option value="Bảo trì">Bảo trì</option>
+            </select>
+          </div>
+          <div class="form-group full-width">
+            <label for="assetNote">Ghi chú</label>
+            <textarea id="assetNote" rows="2" placeholder="Ngày mua, hạn bảo hành, tình trạng pin..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="btnCancelModal" class="btn btn-secondary">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu thiết bị</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
