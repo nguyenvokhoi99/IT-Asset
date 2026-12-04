@@ -3,148 +3,458 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IT Asset Manager - Quản lý Thiết bị Laptop & PC</title>
+  <title>Snipe-IT - IT Asset Management</title>
   <link rel="stylesheet" href="style.css" />
+  <!-- Thư viện tạo mã QR thực tế trên trình duyệt -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
 <body>
-  <div class="container">
-    <!-- Header -->
-    <header class="header">
-      <div>
-        <h1>💻 IT Asset Manager</h1>
-        <p class="subtitle">Hệ thống quản lý & bàn giao tài sản phần cứng (Laptop, PC, Monitor)</p>
+  <div class="app-shell">
+    <!-- Sidebar chuẩn Snipe-IT -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-logo">📦</span>
+        <div>
+          <strong>Snipe-IT</strong>
+          <small>Asset Management</small>
+        </div>
       </div>
-      <div class="header-actions">
-        <button id="btnExport" class="btn btn-secondary">📤 Xuất CSV</button>
-        <label for="importFile" class="btn btn-secondary">📥 Nhập CSV</label>
-        <input type="file" id="importFile" accept=".csv" hidden />
-        <button id="btnOpenModal" class="btn btn-primary">+ Thêm thiết bị</button>
-      </div>
-    </header>
 
-    <!-- Thống kê tổng quan -->
-    <section class="stats-grid">
-      <div class="stat-card">
-        <span class="stat-label">Tổng thiết bị</span>
-        <strong class="stat-value" id="statTotal">0</strong>
-      </div>
-      <div class="stat-card status-in-use">
-        <span class="stat-label">Đang sử dụng</span>
-        <strong class="stat-value" id="statInUse">0</strong>
-      </div>
-      <div class="stat-card status-available">
-        <span class="stat-label">Sẵn sàng (Trong kho)</span>
-        <strong class="stat-value" id="statAvailable">0</strong>
-      </div>
-      <div class="stat-card status-repair">
-        <span class="stat-label">Bảo trì / Hỏng</span>
-        <strong class="stat-value" id="statRepair">0</strong>
-      </div>
-    </section>
+      <nav class="nav-menu">
+        <button class="nav-item active" data-view="dashboard">
+          <span>📊</span> Dashboard
+        </button>
+        <button class="nav-item" data-view="assets">
+          <span>💻</span> Tài sản (Assets)
+        </button>
+        <button class="nav-item" data-view="accessories">
+          <span>🖱️</span> Phụ kiện (Accessories)
+        </button>
+        <button class="nav-item" data-view="licenses">
+          <span>🔑</span> Bản quyền (Licenses)
+        </button>
+        <button class="nav-item" data-view="people">
+          <span>👥</span> Nhân sự (People)
+        </button>
+        <button class="nav-item" data-view="activity">
+          <span>📜</span> Nhật ký bàn giao (Logs)
+        </button>
+      </nav>
 
-    <!-- Bộ lọc & Tìm kiếm -->
-    <section class="toolbar">
-      <input
-        type="text"
-        id="searchInput"
-        class="input-control"
-        placeholder="🔍 Tìm theo Mã tài sản, Tên máy, Serial Number, Người dùng..."
-      />
-      <select id="filterType" class="input-control">
-        <option value="ALL">Tất cả loại thiết bị</option>
-        <option value="Laptop">Laptop</option>
-        <option value="PC">PC / Workstation</option>
-        <option value="Monitor">Màn hình</option>
-        <option value="Other">Thiết bị khác</option>
-      </select>
-      <select id="filterStatus" class="input-control">
-        <option value="ALL">Tất cả trạng thái</option>
-        <option value="Đang sử dụng">Đang sử dụng</option>
-        <option value="Sẵn sàng">Sẵn sàng</option>
-        <option value="Bảo trì">Bảo trì / Hỏng</option>
-      </select>
-    </section>
-
-    <!-- Bảng dữ liệu -->
-    <section class="table-wrapper">
-      <table>
-        <thead>
-          <tr>
-            <th>Mã TS</th>
-            <th>Loại</th>
-            <th>Tên thiết bị / Model</th>
-            <th>Serial / Service Tag</th>
-            <th>Cấu hình tóm tắt</th>
-            <th>Người sử dụng / Phòng ban</th>
-            <th>Trạng thái</th>
-            <th>Thao tác</th>
-          </tr>
-        </thead>
-        <tbody id="assetTableBody">
-          <!-- Dữ liệu được render bởi JS -->
-        </tbody>
-      </table>
-      <div id="emptyState" class="empty-state hidden">
-        Không tìm thấy thiết bị nào phù hợp. Hãy bấm <strong>"+ Thêm thiết bị"</strong> để bắt đầu.
+      <div class="sidebar-footer">
+        <button id="btnResetDemo" class="btn-sidebar">🔄 Khôi phục dữ liệu mẫu</button>
       </div>
-    </section>
-  </div>
+    </aside>
 
-  <!-- Modal Thêm / Sửa thiết bị -->
-  <div id="assetModal" class="modal hidden">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h2 id="modalTitle">Thêm thiết bị mới</h2>
-        <button id="btnCloseModal" class="close-btn">&times;</button>
-      </div>
-      <form id="assetForm">
-        <input type="hidden" id="assetId" />
-        <div class="form-grid">
-          <div class="form-group">
-            <label for="assetTag">Mã tài sản *</label>
-            <input type="text" id="assetTag" required placeholder="VD: IT-LAP-001" />
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <!-- Top Navbar -->
+      <header class="topbar">
+        <div class="topbar-search">
+          <input type="text" id="globalSearch" placeholder="Tìm nhanh Asset Tag, Serial, Model, Nhân viên..." />
+        </div>
+        <div class="topbar-actions">
+          <button id="btnExportCSV" class="btn btn-light">📤 Xuất CSV</button>
+          <button id="btnQuickAdd" class="btn btn-primary">+ Tạo mới (Create New)</button>
+        </div>
+      </header>
+
+      <!-- VIEW 1: DASHBOARD -->
+      <main id="view-dashboard" class="view-section">
+        <div class="page-header">
+          <h2>Dashboard Tổng Quan</h2>
+          <span class="breadcrumb">Snipe-IT / Dashboard</span>
+        </div>
+
+        <!-- 4 ô màu đặc trưng của Snipe-IT -->
+        <div class="snipe-cards">
+          <div class="s-card bg-teal" onclick="switchView('assets')">
+            <div class="s-card-body">
+              <h3 id="dashAssetsCount">0</h3>
+              <p>Tài sản (Assets)</p>
+            </div>
+            <div class="s-card-footer">Xem danh sách →</div>
           </div>
-          <div class="form-group">
-            <label for="assetType">Loại thiết bị *</label>
-            <select id="assetType" required>
-              <option value="Laptop">Laptop</option>
-              <option value="PC">PC / Workstation</option>
-              <option value="Monitor">Màn hình</option>
-              <option value="Other">Thiết bị khác</option>
-            </select>
+          <div class="s-card bg-orange" onclick="switchView('licenses')">
+            <div class="s-card-body">
+              <h3 id="dashLicensesCount">0</h3>
+              <p>Bản quyền (Licenses)</p>
+            </div>
+            <div class="s-card-footer">Xem chi tiết →</div>
           </div>
-          <div class="form-group">
-            <label for="assetModel">Model / Hãng *</label>
-            <input type="text" id="assetModel" required placeholder="VD: Dell Latitude 5440" />
+          <div class="s-card bg-purple" onclick="switchView('accessories')">
+            <div class="s-card-body">
+              <h3 id="dashAccessoriesCount">0</h3>
+              <p>Phụ kiện (Accessories)</p>
+            </div>
+            <div class="s-card-footer">Xem chi tiết →</div>
           </div>
-          <div class="form-group">
-            <label for="assetSerial">Serial / Service Tag *</label>
-            <input type="text" id="assetSerial" required placeholder="VD: 8H92K13" />
-          </div>
-          <div class="form-group full-width">
-            <label for="assetSpecs">Cấu hình (CPU / RAM / SSD / OS)</label>
-            <input type="text" id="assetSpecs" placeholder="VD: Core i5-1335U / 16GB / 512GB NVMe / Win 11 Pro" />
-          </div>
-          <div class="form-group">
-            <label for="assetUser">Người đang giữ / Phòng ban</label>
-            <input type="text" id="assetUser" placeholder="VD: Nguyễn Văn A - Kế toán" />
-          </div>
-          <div class="form-group">
-            <label for="assetStatus">Trạng thái *</label>
-            <select id="assetStatus" required>
-              <option value="Đang sử dụng">Đang sử dụng</option>
-              <option value="Sẵn sàng">Sẵn sàng</option>
-              <option value="Bảo trì">Bảo trì</option>
-            </select>
-          </div>
-          <div class="form-group full-width">
-            <label for="assetNote">Ghi chú</label>
-            <textarea id="assetNote" rows="2" placeholder="Ngày mua, hạn bảo hành, tình trạng pin..."></textarea>
+          <div class="s-card bg-blue" onclick="switchView('people')">
+            <div class="s-card-body">
+              <h3 id="dashPeopleCount">0</h3>
+              <p>Nhân sự (People)</p>
+            </div>
+            <div class="s-card-footer">Xem danh sách →</div>
           </div>
         </div>
-        <div class="modal-footer">
-          <button type="button" id="btnCancelModal" class="btn btn-secondary">Hủy</button>
-          <button type="submit" class="btn btn-primary">Lưu thiết bị</button>
+
+        <!-- Bảng hoạt động gần đây & Thống kê trạng thái -->
+        <div class="dashboard-grid">
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Hoạt động Check-in / Check-out gần đây</h3>
+            </div>
+            <div class="table-responsive">
+              <table class="snipe-table">
+                <thead>
+                  <tr>
+                    <th>Thời gian</th>
+                    <th>Hành động</th>
+                    <th>Đối tượng</th>
+                    <th>Nhân viên</th>
+                    <th>Ghi chú</th>
+                  </tr>
+                </thead>
+                <tbody id="dashLogsBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Trạng thái thiết bị</h3>
+            </div>
+            <div class="status-summary" id="statusSummaryBox"></div>
+          </div>
+        </div>
+      </main>
+
+      <!-- VIEW 2: ASSETS -->
+      <main id="view-assets" class="view-section hidden">
+        <div class="page-header">
+          <h2>Danh sách Tài sản (Assets)</h2>
+          <div class="header-tools">
+            <select id="assetStatusFilter" class="form-control">
+              <option value="ALL">Tất cả trạng thái</option>
+              <option value="Deployed">Đã cấp phát (Deployed)</option>
+              <option value="Ready to Deploy">Sẵn sàng cấp (Ready to Deploy)</option>
+              <option value="Pending">Đang bảo trì (Pending)</option>
+              <option value="Archived">Thanh lý / Hỏng (Archived)</option>
+            </select>
+            <button class="btn btn-primary" onclick="openAssetModal()">+ Thêm Tài sản</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="table-responsive">
+            <table class="snipe-table">
+              <thead>
+                <tr>
+                  <th>Tên thiết bị</th>
+                  <th>Asset Tag</th>
+                  <th>Serial</th>
+                  <th>Model / Cấu hình</th>
+                  <th>Trạng thái</th>
+                  <th>Đang cấp cho (Checked Out To)</th>
+                  <th>QR</th>
+                  <th>Checkin / Checkout</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="assetsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+
+      <!-- VIEW 3: ACCESSORIES -->
+      <main id="view-accessories" class="view-section hidden">
+        <div class="page-header">
+          <h2>Phụ kiện IT (Accessories)</h2>
+          <button class="btn btn-primary" onclick="openAccessoryModal()">+ Thêm Phụ kiện</button>
+        </div>
+        <div class="panel">
+          <div class="table-responsive">
+            <table class="snipe-table">
+              <thead>
+                <tr>
+                  <th>Tên phụ kiện</th>
+                  <th>Danh mục</th>
+                  <th>Tổng SL</th>
+                  <th>Còn lại</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="accessoriesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+
+      <!-- VIEW 4: LICENSES -->
+      <main id="view-licenses" class="view-section hidden">
+        <div class="page-header">
+          <h2>Bản quyền Phần mềm (Licenses)</h2>
+          <button class="btn btn-primary" onclick="openLicenseModal()">+ Thêm Bản quyền</button>
+        </div>
+        <div class="panel">
+          <div class="table-responsive">
+            <table class="snipe-table">
+              <thead>
+                <tr>
+                  <th>Phần mềm</th>
+                  <th>Product Key</th>
+                  <th>Số lượng (Seats)</th>
+                  <th>Hết hạn</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="licensesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+
+      <!-- VIEW 5: PEOPLE -->
+      <main id="view-people" class="view-section hidden">
+        <div class="page-header">
+          <h2>Danh sách Nhân sự (People)</h2>
+          <button class="btn btn-primary" onclick="openPersonModal()">+ Thêm Nhân viên</button>
+        </div>
+        <div class="panel">
+          <div class="table-responsive">
+            <table class="snipe-table">
+              <thead>
+                <tr>
+                  <th>Họ và tên</th>
+                  <th>Mã NV / Email</th>
+                  <th>Phòng ban</th>
+                  <th>Số thiết bị đang giữ</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="peopleTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+
+      <!-- VIEW 6: ACTIVITY LOGS -->
+      <main id="view-activity" class="view-section hidden">
+        <div class="page-header">
+          <h2>Nhật ký Bàn giao & Thu hồi (Audit Logs)</h2>
+        </div>
+        <div class="panel">
+          <div class="table-responsive">
+            <table class="snipe-table">
+              <thead>
+                <tr>
+                  <th>Thời gian</th>
+                  <th>Loại thao tác</th>
+                  <th>Tài sản / Mã TS</th>
+                  <th>Người nhận / Người trả</th>
+                  <th>Ghi chú biên bản</th>
+                </tr>
+              </thead>
+              <tbody id="fullLogsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL: THÊM / SỬA TÀI SẢN -->
+  <div id="assetModal" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="assetModalTitle">Thêm Tài sản mới</h3>
+        <button class="close-modal" onclick="closeModals()">&times;</button>
+      </div>
+      <form id="assetForm">
+        <input type="hidden" id="editAssetId" />
+        <div class="form-row">
+          <div class="form-col">
+            <label>Tên thiết bị *</label>
+            <input type="text" id="fAssetName" required placeholder="VD: Laptop Kế toán 01" />
+          </div>
+          <div class="form-col">
+            <label>Asset Tag *</label>
+            <input type="text" id="fAssetTag" required placeholder="VD: IT-LAP-001" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-col">
+            <label>Serial Number *</label>
+            <input type="text" id="fAssetSerial" required placeholder="VD: 8H92K13" />
+          </div>
+          <div class="form-col">
+            <label>Trạng thái *</label>
+            <select id="fAssetStatus">
+              <option value="Ready to Deploy">Ready to Deploy (Sẵn sàng cấp)</option>
+              <option value="Deployed">Deployed (Đang sử dụng)</option>
+              <option value="Pending">Pending (Đang bảo trì)</option>
+              <option value="Archived">Archived (Hỏng / Thanh lý)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-col">
+          <label>Model & Cấu hình chi tiết</label>
+          <input type="text" id="fAssetModel" placeholder="VD: Dell Latitude 5440 - Core i5 / 16GB / 512GB NVMe" />
+        </div>
+        <div class="form-col">
+          <label>Ghi chú</label>
+          <textarea id="fAssetNotes" rows="2" placeholder="Tình trạng máy, ngày mua, hạn bảo hành..."></textarea>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-light" onclick="closeModals()">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu Tài sản</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CHECKOUT / CHECKIN (BÀN GIAO / THU HỒI) -->
+  <div id="checkModal" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="checkModalTitle">Bàn giao thiết bị (Checkout)</h3>
+        <button class="close-modal" onclick="closeModals()">&times;</button>
+      </div>
+      <form id="checkForm">
+        <input type="hidden" id="checkAssetId" />
+        <input type="hidden" id="checkActionType" />
+        <p id="checkAssetInfo" class="info-banner"></p>
+
+        <div class="form-col" id="checkoutUserGroup">
+          <label>Bàn giao cho nhân viên *</label>
+          <select id="checkUserSelect"></select>
+        </div>
+
+        <div class="form-col">
+          <label>Ghi chú bàn giao / tình trạng máy</label>
+          <input type="text" id="checkNote" placeholder="VD: Đã kèm sạc zin, túi chống sốc, ký biên bản..." />
+        </div>
+
+        <div class="modal-foot">
+          <button type="button" class="btn btn-light" onclick="closeModals()">Hủy</button>
+          <button type="submit" id="checkSubmitBtn" class="btn btn-primary">Xác nhận</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: XEM MÃ QR DÁN MÁY -->
+  <div id="qrModal" class="modal hidden">
+    <div class="modal-box qr-modal-box">
+      <div class="modal-head">
+        <h3>Tem Nhãn Tài Sản (QR Label)</h3>
+        <button class="close-modal" onclick="closeModals()">&times;</button>
+      </div>
+      <div id="qrPrintArea" class="qr-label-card">
+        <div id="qrcodeContainer"></div>
+        <div class="qr-details">
+          <strong id="qrTagText"></strong>
+          <span id="qrModelText"></span>
+          <small id="qrSerialText"></small>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-light" onclick="closeModals()">Đóng</button>
+        <button type="button" class="btn btn-primary" onclick="window.print()">🖨️ In tem QR</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: THÊM NHÂN VIÊN -->
+  <div id="personModal" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Thêm Nhân viên mới</h3>
+        <button class="close-modal" onclick="closeModals()">&times;</button>
+      </div>
+      <form id="personForm">
+        <div class="form-col">
+          <label>Họ và tên *</label>
+          <input type="text" id="pName" required placeholder="VD: Nguyễn Văn A" />
+        </div>
+        <div class="form-row">
+          <div class="form-col">
+            <label>Email công ty *</label>
+            <input type="email" id="pEmail" required placeholder="a.nguyen@company.com" />
+          </div>
+          <div class="form-col">
+            <label>Phòng ban *</label>
+            <input type="text" id="pDept" required placeholder="VD: Kế toán / IT / Sales" />
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-light" onclick="closeModals()">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu Nhân viên</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: THÊM PHỤ KIỆN -->
+  <div id="accessoryModal" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Thêm Phụ kiện</h3>
+        <button class="close-modal" onclick="closeModals()">&times;</button>
+      </div>
+      <form id="accessoryForm">
+        <div class="form-col">
+          <label>Tên phụ kiện *</label>
+          <input type="text" id="accName" required placeholder="VD: Chuột không dây Logitech M331" />
+        </div>
+        <div class="form-row">
+          <div class="form-col">
+            <label>Danh mục</label>
+            <input type="text" id="accCat" value="Chuột / Bàn phím" />
+          </div>
+          <div class="form-col">
+            <label>Số lượng nhập kho *</label>
+            <input type="number" id="accQty" required min="1" value="5" />
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-light" onclick="closeModals()">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu Phụ kiện</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: THÊM BẢN QUYỀN -->
+  <div id="licenseModal" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Thêm Bản quyền Phần mềm</h3>
+        <button class="close-modal" onclick="closeModals()">&times;</button>
+      </div>
+      <form id="licenseForm">
+        <div class="form-col">
+          <label>Tên phần mềm *</label>
+          <input type="text" id="licName" required placeholder="VD: Microsoft 365 Business Standard" />
+        </div>
+        <div class="form-col">
+          <label>Product Key / Tenant ID *</label>
+          <input type="text" id="licKey" required placeholder="XXXXX-XXXXX-XXXXX-XXXXX" />
+        </div>
+        <div class="form-row">
+          <div class="form-col">
+            <label>Số lượng Seat *</label>
+            <input type="number" id="licSeats" required min="1" value="10" />
+          </div>
+          <div class="form-col">
+            <label>Ngày hết hạn</label>
+            <input type="date" id="licExp" />
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-light" onclick="closeModals()">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu Bản quyền</button>
         </div>
       </form>
     </div>
