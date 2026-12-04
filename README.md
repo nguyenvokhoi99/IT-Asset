@@ -1,16 +1,9 @@
-# 💻 IT Asset Manager (Laptop & PC Inventory)
+# Shelf.it — Modern Enterprise IT Asset Management
 
-Ứng dụng web gọn nhẹ giúp bộ phận IT quản lý danh sách tài sản phần cứng (Laptop, PC, Màn hình, Thiết bị ngoại vi), theo dõi trạng thái bàn giao và xuất/nhập báo cáo CSV nhanh chóng.
+Ứng dụng quản lý tài sản phần cứng & bản quyền phần mềm (ITAM) được thiết kế lại theo phong cách SaaS hiện đại (lấy cảm hứng từ **Shelf.nu** và **Linear**): giao diện sáng thoáng, bảng dữ liệu sắc nét, ngăn kéo chi tiết (Slide-over Drawer) kèm tạo tem QR in trực tiếp.
 
-## ✨ Tính năng chính
-- **Quản lý CRUD đầy đủ:** Thêm mới, chỉnh sửa, xóa thông tin thiết bị (Mã tài sản, Serial/Service Tag, Cấu hình, Người sử dụng, Trạng thái).
-- **Dashboard thống kê trực quan:** Tự động đếm tổng thiết bị, số lượng đang sử dụng, sẵn sàng trong kho và đang bảo trì.
-- **Tìm kiếm & Bộ lọc thời gian thực:** Lọc nhanh theo loại thiết bị, trạng thái hoặc tìm theo Mã TS / Serial / Tên nhân viên.
-- **Xuất & Nhập file CSV (Hỗ trợ tiếng Việt UTF-8):** Dễ dàng sao lưu dữ liệu hoặc mở trực tiếp bằng Microsoft Excel / ONLYOFFICE.
-- **Zero-Backend:** Chạy trực tiếp trên trình duyệt thông qua `localStorage`, dễ dàng host miễn phí trên **GitHub Pages**.
-
-## 🚀 Cách triển khai lên GitHub Pages
-1. Tạo repository mới trên GitHub (ví dụ: `it-asset-manager`) và push 4 file trong dự án lên nhánh `main`.
-2. Vào **Settings** > **Pages** trong repository.
-3. Tại mục **Branch**, chọn `main` / `/ (root)` và nhấn **Save**.
-4. Truy cập đường link GitHub Pages được cấp để sử dụng ngay.
+## Tính năng nổi bật
+- **Modern SaaS UI:** Typography Inter & JetBrains Mono, icon Lucide sắc nét, phím tắt tìm kiếm nhanh `Ctrl + K`.
+- **Slide-over Asset Drawer:** Bấm vào bất kỳ thiết bị nào để mở ngăn kéo xem thông số phần cứng, giá trị tài sản, tem QR in nhãn và lịch sử luân chuyển riêng của máy đó.
+- **Quy trình Bàn giao / Thu hồi (Check-out / Check-in):** Cập nhật trạng thái tự động và ghi vết vào Nhật ký kiểm kê.
+- **Quản lý Nhân sự & Bản quyền SaaS:** Theo dõi số thiết bị mỗi nhân viên đang giữ và thanh tiến độ sử dụng Seat của các gói bản quyền.

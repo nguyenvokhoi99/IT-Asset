@@ -1,482 +1,616 @@
-const DB_KEY = "snipeit_clone_data_v1";
+const STORE_KEY = "shelfit_enterprise_v1";
 
-const INITIAL_DATA = {
+const SEED_DATA = {
   assets: [
     {
-      id: "a1",
-      name: "Laptop Kinh Doanh 01",
-      tag: "IT-LAP-001",
-      serial: "8H92K13",
-      model: "Dell Latitude 5440 (i5-1335U / 16GB / 512GB)",
-      status: "Deployed",
-      assignedTo: "Trần Minh Tuấn",
-      notes: "Kèm sạc Type-C 65W"
-    },
-    {
-      id: "a2",
-      name: "Workstation Kỹ Thuật 04",
-      tag: "IT-PC-004",
-      serial: "4CE31209XY",
-      model: "HP ProDesk 400 G9 (i7-12700 / 32GB / 1TB NVMe)",
-      status: "Ready to Deploy",
-      assignedTo: "",
-      notes: "Đã cài sẵn Windows 11 Pro & VPN"
-    },
-    {
-      id: "a3",
-      name: "MacBook Pro Thiết Kế",
-      tag: "IT-MAC-002",
+      id: "ast-101",
+      name: "MacBook Pro 14 M3 Pro",
+      tag: "VFC-MAC-001",
+      category: "Laptop",
       serial: "C02ZN19LMD6R",
-      model: "MacBook Pro 14 M3 Pro (18GB / 512GB)",
-      status: "Deployed",
-      assignedTo: "Lê Thu Hà",
-      notes: "Bàn giao dự án Media"
+      specs: "Apple M3 Pro / 18GB Unified / 512GB SSD / macOS",
+      price: 49900000,
+      warranty: "2027-08-15",
+      status: "In Use",
+      assignee: "Lê Thu Hà",
+      location: "Văn phòng Quận 7 - HCM"
     },
     {
-      id: "a4",
-      name: "Laptop Kế Toán 03",
-      tag: "IT-LAP-009",
-      serial: "PF3X910A",
-      model: "Lenovo ThinkPad T14 Gen 4 (i5 / 16GB / 512GB)",
-      status: "Pending",
-      assignedTo: "",
-      notes: "Đang thay pin tại hãng"
+      id: "ast-102",
+      name: "Dell Latitude 5440 Business",
+      tag: "VFC-LAP-014",
+      category: "Laptop",
+      serial: "8H92K13",
+      specs: "Core i5-1335U / 16GB DDR4 / 512GB NVMe / Win 11 Pro",
+      price: 22500000,
+      warranty: "2027-03-20",
+      status: "In Use",
+      assignee: "Trần Minh Tuấn",
+      location: "Văn phòng Quận 7 - HCM"
+    },
+    {
+      id: "ast-103",
+      name: "HP ProDesk 400 G9 Workstation",
+      tag: "VFC-PC-008",
+      category: "Workstation",
+      serial: "4CE31209XY",
+      specs: "Core i7-12700 / 32GB RAM / 1TB NVMe / Win 11 Pro",
+      price: 26800000,
+      warranty: "2027-11-10",
+      status: "Available",
+      assignee: "",
+      location: "Kho IT - Tầng 2"
+    },
+    {
+      id: "ast-104",
+      name: "Dell UltraSharp U2723QE 4K",
+      tag: "VFC-MON-021",
+      category: "Monitor",
+      serial: "CN-09V2H-74261",
+      specs: "27 inch 4K IPS Black / USB-C Hub 90W",
+      price: 13200000,
+      warranty: "2026-12-30",
+      status: "Available",
+      assignee: "",
+      location: "Kho IT - Tầng 2"
+    },
+    {
+      id: "ast-105",
+      name: "FortiGate 60F Next-Gen Firewall",
+      tag: "VFC-NET-002",
+      category: "Network",
+      serial: "FGT60FTK2309812",
+      specs: "10x GE RJ45 Ports / Dual WAN / FortiOS 7.4",
+      price: 18500000,
+      warranty: "2027-05-01",
+      status: "Maintenance",
+      assignee: "",
+      location: "Phòng Server - Rack 01"
     }
   ],
   people: [
-    { id: "p1", name: "Trần Minh Tuấn", email: "tuan.tm@company.vn", dept: "Kinh doanh" },
-    { id: "p2", name: "Lê Thu Hà", email: "ha.lt@company.vn", dept: "Marketing" },
-    { id: "p3", name: "Phạm Hoàng Nam", email: "nam.ph@company.vn", dept: "Kỹ thuật IT" }
-  ],
-  accessories: [
-    { id: "acc1", name: "Chuột không dây Logitech M331", category: "Chuột", total: 20, remaining: 14 },
-    { id: "acc2", name: "Cáp chuyển USB-C sang HDMI", category: "Cáp / Adapter", total: 15, remaining: 11 }
+    { id: "usr-1", name: "Lê Thu Hà", role: "Product Designer", dept: "Marketing & Design", email: "ha.lt@vfc.com.vn" },
+    { id: "usr-2", name: "Trần Minh Tuấn", role: "Account Executive", dept: "Kinh doanh", email: "tuan.tm@vfc.com.vn" },
+    { id: "usr-3", name: "Phạm Hoàng Nam", role: "System Engineer", dept: "Hạ tầng IT", email: "nam.ph@vfc.com.vn" },
+    { id: "usr-4", name: "Đỗ Lan Anh", role: "Kế toán trưởng", dept: "Tài chính - Kế toán", email: "anh.dl@vfc.com.vn" }
   ],
   licenses: [
-    { id: "lic1", name: "Microsoft 365 Business Standard", key: "M365-ENT-8821-9901", seats: 50, expiry: "2027-01-15" },
-    { id: "lic2", name: "Windows 11 Pro Volume", key: "W269N-WFGWX-YVC9B-4J6C9", seats: 30, expiry: "Vĩnh viễn" }
+    { id: "lic-1", name: "Microsoft 365 Business Standard", key: "M365-VFC-ENT-2026", used: 42, total: 50, expiry: "2027-06-30" },
+    { id: "lic-2", name: "Adobe Creative Cloud All Apps", key: "ADB-CC-TEAM-9921", used: 6, total: 10, expiry: "2027-02-15" },
+    { id: "lic-3", name: "FortiClient VPN Enterprise", key: "FCT-EMS-5501-VFC", used: 38, total: 50, expiry: "2027-09-01" }
   ],
   logs: [
     {
-      time: "04/12/2026 09:15",
-      action: "Checkout",
-      target: "IT-LAP-001 (Dell Latitude 5440)",
-      person: "Trần Minh Tuấn",
-      note: "Bàn giao máy mới nhận việc"
+      id: "log-1",
+      assetId: "ast-101",
+      type: "checkout",
+      title: "Bàn giao VFC-MAC-001 cho Lê Thu Hà",
+      note: "Kèm sạc MagSafe 70W và túi chống sốc",
+      time: "04/12/2026 09:30"
     },
     {
-      time: "03/12/2026 16:40",
-      action: "Checkout",
-      target: "IT-MAC-002 (MacBook Pro 14)",
-      person: "Lê Thu Hà",
-      note: "Cấp phát phòng Marketing"
+      id: "log-2",
+      assetId: "ast-102",
+      type: "checkout",
+      title: "Bàn giao VFC-LAP-014 cho Trần Minh Tuấn",
+      note: "Cấp mới nhân sự phòng Kinh doanh",
+      time: "02/12/2026 14:15"
     }
   ]
 };
 
-function loadDB() {
+function loadState() {
   try {
-    const raw = localStorage.getItem(DB_KEY);
-    return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(INITIAL_DATA));
-  } catch (e) {
-    return JSON.parse(JSON.stringify(INITIAL_DATA));
+    const raw = localStorage.getItem(STORE_KEY);
+    return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(SEED_DATA));
+  } catch (err) {
+    return JSON.parse(JSON.stringify(SEED_DATA));
   }
 }
 
-let db = loadDB();
+let state = loadState();
+let currentStatusFilter = "ALL";
 
-function saveDB() {
-  localStorage.setItem(DB_KEY, JSON.stringify(db));
+function saveState() {
+  localStorage.setItem(STORE_KEY, JSON.stringify(state));
   renderAll();
 }
 
-// Navigation giữa các tab chuẩn Snipe-IT
-window.switchView = function (viewName) {
-  document.querySelectorAll(".view-section").forEach(sec => sec.classList.add("hidden"));
-  const target = document.getElementById(`view-${viewName}`);
-  if (target) target.classList.remove("hidden");
+function showToast(msg) {
+  const container = document.getElementById("toastContainer");
+  const el = document.createElement("div");
+  el.className = "toast";
+  el.textContent = msg;
+  container.appendChild(el);
+  setTimeout(() => el.remove(), 2800);
+}
 
-  document.querySelectorAll(".nav-item").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.view === viewName);
-  });
-};
-
-document.querySelectorAll(".nav-item").forEach(btn => {
-  btn.addEventListener("click", () => switchView(btn.dataset.view));
-});
-
-// Helper Escape HTML
-function esc(str) {
-  return String(str || "")
+function esc(val) {
+  return String(val || "")
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 }
 
-function getStatusHTML(status) {
+function formatVND(num) {
+  return Number(num || 0).toLocaleString("vi-VN") + " ₫";
+}
+
+function initials(name) {
+  return String(name || "?")
+    .split(" ")
+    .slice(-2)
+    .map(w => w[0])
+    .join("")
+    .toUpperCase();
+}
+
+function statusChip(status) {
   const map = {
-    "Deployed": `<span class="badge b-deployed"><span class="dot"></span>Deployed</span>`,
-    "Ready to Deploy": `<span class="badge b-ready"><span class="dot"></span>Ready to Deploy</span>`,
-    "Pending": `<span class="badge b-pending"><span class="dot"></span>Pending</span>`,
-    "Archived": `<span class="badge b-archived"><span class="dot"></span>Archived</span>`
+    "In Use": `<span class="status-chip chip-use">Đang sử dụng</span>`,
+    "Available": `<span class="status-chip chip-avail">Sẵn sàng</span>`,
+    "Maintenance": `<span class="status-chip chip-maint">Bảo trì</span>`,
+    "Retired": `<span class="status-chip chip-retire">Thanh lý</span>`
   };
   return map[status] || status;
 }
 
-// Render Dashboard
-function renderDashboard() {
-  document.getElementById("dashAssetsCount").textContent = db.assets.length;
-  document.getElementById("dashLicensesCount").textContent = db.licenses.length;
-  document.getElementById("dashAccessoriesCount").textContent = db.accessories.length;
-  document.getElementById("dashPeopleCount").textContent = db.people.length;
+// NAVIGATION
+const TAB_TITLES = {
+  overview: "Dashboard",
+  assets: "Tài sản (Assets)",
+  people: "Nhân sự & Phòng ban",
+  licenses: "Bản quyền & SaaS",
+  audits: "Nhật ký bàn giao"
+};
 
-  const recentLogs = db.logs.slice(0, 6);
-  document.getElementById("dashLogsBody").innerHTML = recentLogs.map(l => `
-    <tr>
-      <td>${esc(l.time)}</td>
-      <td><strong>${esc(l.action)}</strong></td>
-      <td>${esc(l.target)}</td>
-      <td>${esc(l.person)}</td>
-      <td>${esc(l.note)}</td>
-    </tr>
-  `).join("");
+window.switchTab = function (tabName) {
+  document.querySelectorAll(".tab-content").forEach(el => el.classList.add("hidden"));
+  const activeTab = document.getElementById(`tab-${tabName}`);
+  if (activeTab) activeTab.classList.remove("hidden");
 
-  const statuses = ["Deployed", "Ready to Deploy", "Pending", "Archived"];
-  document.getElementById("statusSummaryBox").innerHTML = statuses.map(st => {
-    const count = db.assets.filter(a => a.status === st).length;
+  document.querySelectorAll(".nav-link").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.tab === tabName);
+  });
+  document.getElementById("currentPageTitle").textContent = TAB_TITLES[tabName] || "Dashboard";
+};
+
+document.querySelectorAll(".nav-link").forEach(btn => {
+  btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+});
+
+window.focusCommandSearch = function () {
+  switchTab("assets");
+  document.getElementById("globalSearchInput").focus();
+};
+
+document.addEventListener("keydown", (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+    e.preventDefault();
+    focusCommandSearch();
+  }
+});
+
+// RENDER OVERVIEW
+function renderOverview() {
+  const total = state.assets.length;
+  const inUse = state.assets.filter(a => a.status === "In Use").length;
+  const avail = state.assets.filter(a => a.status === "Available").length;
+  const totalVal = state.assets.reduce((sum, a) => sum + Number(a.price || 0), 0);
+
+  document.getElementById("navAssetCount").textContent = total;
+  document.getElementById("navPeopleCount").textContent = state.people.length;
+
+  document.getElementById("kpiTotalAssets").textContent = total;
+  document.getElementById("kpiDeployed").textContent = inUse;
+  document.getElementById("kpiDeployRate").textContent = `Chiếm ${total ? Math.round((inUse / total) * 100) : 0}% tổng kho`;
+  document.getElementById("kpiReady").textContent = avail;
+  document.getElementById("kpiTotalValue").textContent = formatVND(totalVal);
+
+  // Category distribution bars
+  const categories = ["Laptop", "Workstation", "Monitor", "Network"];
+  document.getElementById("categoryBars").innerHTML = categories.map(cat => {
+    const count = state.assets.filter(a => a.category === cat).length;
+    const pct = total ? Math.round((count / total) * 100) : 0;
     return `
-      <div class="status-row">
-        <span>${getStatusHTML(st)}</span>
-        <strong>${count} thiết bị</strong>
+      <div>
+        <div class="bar-item-head">
+          <strong>${cat}</strong>
+          <span>${count} thiết bị (${pct}%)</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:${pct}%"></div>
+        </div>
       </div>
     `;
   }).join("");
+
+  // Recent timeline
+  document.getElementById("recentTimeline").innerHTML = renderTimelineHTML(state.logs.slice(0, 5));
+  document.getElementById("fullTimeline").innerHTML = renderTimelineHTML(state.logs);
 }
 
-// Render Assets Table
-function renderAssets() {
-  const keyword = document.getElementById("globalSearch").value.toLowerCase().trim();
-  const statusFilter = document.getElementById("assetStatusFilter").value;
+function renderTimelineHTML(items) {
+  if (!items.length) return `<p style="color:var(--text-muted)">Chưa có lịch sử hoạt động.</p>`;
+  return items.map(item => `
+    <div class="timeline-item">
+      <div class="tl-dot ${item.type === 'checkout' ? 'out' : 'in'}">
+        <i data-lucide="${item.type === 'checkout' ? 'arrow-up-right' : 'arrow-down-left'}"></i>
+      </div>
+      <div class="tl-content">
+        <div class="tl-title"><strong>${esc(item.title)}</strong></div>
+        <div class="tl-sub">${esc(item.note)} • ${esc(item.time)}</div>
+      </div>
+    </div>
+  `).join("");
+}
 
-  const list = db.assets.filter(a => {
-    const matchText =
-      a.name.toLowerCase().includes(keyword) ||
-      a.tag.toLowerCase().includes(keyword) ||
-      a.serial.toLowerCase().includes(keyword) ||
-      a.model.toLowerCase().includes(keyword) ||
-      (a.assignedTo && a.assignedTo.toLowerCase().includes(keyword));
-    const matchStatus = statusFilter === "ALL" || a.status === statusFilter;
-    return matchText && matchStatus;
+// RENDER ASSETS TABLE
+function renderAssetsTable() {
+  const q = document.getElementById("globalSearchInput").value.toLowerCase().trim();
+  const cat = document.getElementById("categoryFilter").value;
+
+  const filtered = state.assets.filter(a => {
+    const matchQ =
+      a.name.toLowerCase().includes(q) ||
+      a.tag.toLowerCase().includes(q) ||
+      a.serial.toLowerCase().includes(q) ||
+      a.specs.toLowerCase().includes(q) ||
+      (a.assignee && a.assignee.toLowerCase().includes(q));
+    const matchStatus = currentStatusFilter === "ALL" || a.status === currentStatusFilter;
+    const matchCat = cat === "ALL" || a.category === cat;
+    return matchQ && matchStatus && matchCat;
   });
 
-  document.getElementById("assetsTableBody").innerHTML = list.map(a => {
-    const isCheckedOut = Boolean(a.assignedTo);
-    const checkBtn = isCheckedOut
-      ? `<button class="btn btn-checkin" onclick="openCheckModal('${a.id}', 'checkin')">Checkin</button>`
-      : `<button class="btn btn-checkout" onclick="openCheckModal('${a.id}', 'checkout')">Checkout</button>`;
+  document.getElementById("assetsTableBody").innerHTML = filtered.map(a => `
+    <tr>
+      <td>
+        <div class="asset-primary-cell">
+          <span class="asset-title-link" onclick="openDetailDrawer('${a.id}')">${esc(a.name)}</span>
+          <span class="mono-badge">${esc(a.tag)}</span>
+        </div>
+      </td>
+      <td>${esc(a.category)}</td>
+      <td><span class="mono-badge">${esc(a.serial)}</span></td>
+      <td style="max-width:260px; color:var(--text-secondary)">${esc(a.specs || "—")}</td>
+      <td>
+        ${a.assignee
+          ? `<div class="user-chip"><span class="avatar-circle">${initials(a.assignee)}</span><strong>${esc(a.assignee)}</strong></div>`
+          : `<span style="color:var(--text-muted)">Trong kho</span>`}
+      </td>
+      <td>${statusChip(a.status)}</td>
+      <td style="color:var(--text-secondary)">${esc(a.warranty || "—")}</td>
+      <td class="text-right">
+        <div class="row-actions">
+          ${a.assignee
+            ? `<button class="btn btn-secondary btn-sm" onclick="openAssignModal('${a.id}', 'checkin')">Thu hồi</button>`
+            : `<button class="btn btn-primary btn-sm" onclick="openAssignModal('${a.id}', 'checkout')">Bàn giao</button>`}
+          <button class="btn btn-secondary btn-sm" onclick="openDetailDrawer('${a.id}')">Chi tiết</button>
+        </div>
+      </td>
+    </tr>
+  `).join("");
+}
 
+// RENDER PEOPLE & LICENSES
+function renderPeopleAndLicenses() {
+  document.getElementById("peopleGrid").innerHTML = state.people.map(p => {
+    const holding = state.assets.filter(a => a.assignee === p.name);
+    return `
+      <div class="person-card">
+        <div class="person-head">
+          <div class="avatar-lg">${initials(p.name)}</div>
+          <div>
+            <strong>${esc(p.name)}</strong>
+            <div style="font-size:0.8rem; color:var(--text-secondary)">${esc(p.role)} • ${esc(p.dept)}</div>
+            <div style="font-size:0.78rem; color:var(--text-muted)">${esc(p.email)}</div>
+          </div>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; padding-top:10px; border-top:1px solid var(--border)">
+          <span style="font-size:0.82rem; color:var(--text-secondary)">Đang giữ: <strong>${holding.length} thiết bị</strong></span>
+          <button class="btn btn-secondary btn-sm" onclick="deletePerson('${p.id}')">Xóa</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  document.getElementById("licensesTableBody").innerHTML = state.licenses.map(l => {
+    const pct = l.total ? Math.round((l.used / l.total) * 100) : 0;
     return `
       <tr>
-        <td><strong>${esc(a.name)}</strong></td>
-        <td><span class="tag-pill">${esc(a.tag)}</span></td>
-        <td><span class="tag-pill">${esc(a.serial)}</span></td>
-        <td>${esc(a.model)}</td>
-        <td>${getStatusHTML(a.status)}</td>
-        <td>${a.assignedTo ? `👤 <strong>${esc(a.assignedTo)}</strong>` : '<span style="color:#999">—</span>'}</td>
-        <td><button class="btn btn-light btn-xs" onclick="showQR('${a.id}')">QR</button></td>
-        <td>${checkBtn}</td>
-        <td>
-          <button class="btn btn-light btn-xs" onclick="openAssetModal('${a.id}')">Sửa</button>
-          <button class="btn btn-danger btn-xs" onclick="deleteAsset('${a.id}')">Xóa</button>
+        <td><strong>${esc(l.name)}</strong></td>
+        <td><span class="mono-badge">${esc(l.key)}</span></td>
+        <td style="width:220px">
+          <div style="font-size:0.8rem; margin-bottom:4px"><strong>${l.used}</strong> / ${l.total} seats (${pct}%)</div>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+        </td>
+        <td>${esc(l.expiry || "Vĩnh viễn")}</td>
+        <td class="text-right">
+          <button class="btn btn-secondary btn-sm" onclick="deleteLicense('${l.id}')">Xóa</button>
         </td>
       </tr>
     `;
   }).join("");
 }
 
-// Render Accessories, Licenses, People, Logs
-function renderOthers() {
-  document.getElementById("accessoriesTableBody").innerHTML = db.accessories.map(acc => `
-    <tr>
-      <td><strong>${esc(acc.name)}</strong></td>
-      <td>${esc(acc.category)}</td>
-      <td>${acc.total}</td>
-      <td><strong>${acc.remaining}</strong></td>
-      <td><button class="btn btn-danger btn-xs" onclick="deleteItem('accessories', '${acc.id}')">Xóa</button></td>
-    </tr>
-  `).join("");
-
-  document.getElementById("licensesTableBody").innerHTML = db.licenses.map(lic => `
-    <tr>
-      <td><strong>${esc(lic.name)}</strong></td>
-      <td><span class="tag-pill">${esc(lic.key)}</span></td>
-      <td>${lic.seats}</td>
-      <td>${esc(lic.expiry || "Không thời hạn")}</td>
-      <td><button class="btn btn-danger btn-xs" onclick="deleteItem('licenses', '${lic.id}')">Xóa</button></td>
-    </tr>
-  `).join("");
-
-  document.getElementById("peopleTableBody").innerHTML = db.people.map(p => {
-    const holdingCount = db.assets.filter(a => a.assignedTo === p.name).length;
-    return `
-      <tr>
-        <td><strong>${esc(p.name)}</strong></td>
-        <td>${esc(p.email)}</td>
-        <td>${esc(p.dept)}</td>
-        <td><span class="tag-pill">${holdingCount} thiết bị</span></td>
-        <td><button class="btn btn-danger btn-xs" onclick="deleteItem('people', '${p.id}')">Xóa</button></td>
-      </tr>
-    `;
-  }).join("");
-
-  document.getElementById("fullLogsBody").innerHTML = db.logs.map(l => `
-    <tr>
-      <td>${esc(l.time)}</td>
-      <td><strong>${esc(l.action)}</strong></td>
-      <td>${esc(l.target)}</td>
-      <td>${esc(l.person)}</td>
-      <td>${esc(l.note)}</td>
-    </tr>
-  `).join("");
-}
-
 function renderAll() {
-  renderDashboard();
-  renderAssets();
-  renderOthers();
+  renderOverview();
+  renderAssetsTable();
+  renderPeopleAndLicenses();
+  if (window.lucide) lucide.createIcons();
 }
 
-// Modals Control
-window.closeModals = function () {
-  document.querySelectorAll(".modal").forEach(m => m.classList.add("hidden"));
+// SLIDE-OVER DRAWER
+window.openDetailDrawer = function (assetId) {
+  const a = state.assets.find(x => x.id === assetId);
+  if (!a) return;
+
+  document.getElementById("drawerTag").textContent = a.tag;
+  document.getElementById("drawerName").textContent = a.name;
+  document.getElementById("qrBoxTag").textContent = a.tag;
+  document.getElementById("qrBoxSerial").textContent = `S/N: ${a.serial}`;
+
+  const qrBox = document.getElementById("drawerQrCode");
+  qrBox.innerHTML = "";
+  if (typeof QRCode !== "undefined") {
+    new QRCode(qrBox, {
+      text: `ASSET:${a.tag}|SN:${a.serial}|NAME:${a.name}`,
+      width: 92,
+      height: 92
+    });
+  }
+
+  document.getElementById("drawerActionButtons").innerHTML = `
+    ${a.assignee
+      ? `<button class="btn btn-primary btn-sm" onclick="openAssignModal('${a.id}', 'checkin')">Thu hồi về kho</button>`
+      : `<button class="btn btn-primary btn-sm" onclick="openAssignModal('${a.id}', 'checkout')">Bàn giao nhân viên</button>`}
+    <button class="btn btn-secondary btn-sm" onclick="openAssetDrawer('${a.id}')">Chỉnh sửa</button>
+    <button class="btn btn-secondary btn-sm" style="color:var(--rose)" onclick="deleteAsset('${a.id}')">Xóa thiết bị</button>
+  `;
+
+  document.getElementById("drawerSpecList").innerHTML = `
+    <div class="spec-row"><span class="spec-key">Trạng thái</span><span class="spec-val">${statusChip(a.status)}</span></div>
+    <div class="spec-row"><span class="spec-key">Người sử dụng</span><span class="spec-val">${esc(a.assignee || "Chưa bàn giao")}</span></div>
+    <div class="spec-row"><span class="spec-key">Danh mục</span><span class="spec-val">${esc(a.category)}</span></div>
+    <div class="spec-row"><span class="spec-key">Serial Number</span><span class="spec-val">${esc(a.serial)}</span></div>
+    <div class="spec-row"><span class="spec-key">Cấu hình</span><span class="spec-val">${esc(a.specs || "—")}</span></div>
+    <div class="spec-row"><span class="spec-key">Vị trí</span><span class="spec-val">${esc(a.location || "—")}</span></div>
+    <div class="spec-row"><span class="spec-key">Nguyên giá</span><span class="spec-val">${formatVND(a.price)}</span></div>
+    <div class="spec-row"><span class="spec-key">Hạn bảo hành</span><span class="spec-val">${esc(a.warranty || "—")}</span></div>
+  `;
+
+  const assetLogs = state.logs.filter(l => l.assetId === a.id);
+  document.getElementById("drawerHistory").innerHTML = renderTimelineHTML(assetLogs);
+
+  document.getElementById("detailDrawer").classList.remove("hidden");
+  if (window.lucide) lucide.createIcons();
 };
 
-document.getElementById("btnQuickAdd").addEventListener("click", () => openAssetModal());
+window.closeDrawerOnBackdrop = function (e) {
+  if (e.target.id === "detailDrawer") closeAllOverlays();
+};
 
-window.openAssetModal = function (id = "") {
+window.closeAllOverlays = function () {
+  document.querySelectorAll(".drawer-backdrop, .modal-backdrop").forEach(el => el.classList.add("hidden"));
+};
+
+// ADD / EDIT ASSET MODAL
+window.openAssetDrawer = function (editId = "") {
+  closeAllOverlays();
   const form = document.getElementById("assetForm");
   form.reset();
-  document.getElementById("editAssetId").value = id;
+  document.getElementById("fId").value = editId;
 
-  if (id) {
-    const item = db.assets.find(a => a.id === id);
-    if (!item) return;
-    document.getElementById("assetModalTitle").textContent = `Cập nhật: ${item.tag}`;
-    document.getElementById("fAssetName").value = item.name;
-    document.getElementById("fAssetTag").value = item.tag;
-    document.getElementById("fAssetSerial").value = item.serial;
-    document.getElementById("fAssetStatus").value = item.status;
-    document.getElementById("fAssetModel").value = item.model;
-    document.getElementById("fAssetNotes").value = item.notes;
+  if (editId) {
+    const a = state.assets.find(x => x.id === editId);
+    if (!a) return;
+    document.getElementById("assetModalHeading").textContent = `Cập nhật ${a.tag}`;
+    document.getElementById("fName").value = a.name;
+    document.getElementById("fTag").value = a.tag;
+    document.getElementById("fCategory").value = a.category;
+    document.getElementById("fSerial").value = a.serial;
+    document.getElementById("fSpecs").value = a.specs;
+    document.getElementById("fPrice").value = a.price;
+    document.getElementById("fWarranty").value = a.warranty;
+    document.getElementById("fStatus").value = a.status;
+    document.getElementById("fLocation").value = a.location;
   } else {
-    document.getElementById("assetModalTitle").textContent = "Thêm Tài sản mới";
+    document.getElementById("assetModalHeading").textContent = "Thêm thiết bị mới";
   }
   document.getElementById("assetModal").classList.remove("hidden");
 };
 
 document.getElementById("assetForm").addEventListener("submit", (e) => {
   e.preventDefault();
-  const id = document.getElementById("editAssetId").value;
-  const existing = db.assets.find(a => a.id === id);
+  const id = document.getElementById("fId").value;
+  const old = state.assets.find(x => x.id === id);
 
-  const payload = {
-    id: id || "a" + Date.now(),
-    name: document.getElementById("fAssetName").value.trim(),
-    tag: document.getElementById("fAssetTag").value.trim(),
-    serial: document.getElementById("fAssetSerial").value.trim(),
-    status: document.getElementById("fAssetStatus").value,
-    model: document.getElementById("fAssetModel").value.trim(),
-    notes: document.getElementById("fAssetNotes").value.trim(),
-    assignedTo: existing ? existing.assignedTo : ""
+  const item = {
+    id: id || "ast-" + Date.now(),
+    name: document.getElementById("fName").value.trim(),
+    tag: document.getElementById("fTag").value.trim(),
+    category: document.getElementById("fCategory").value,
+    serial: document.getElementById("fSerial").value.trim(),
+    specs: document.getElementById("fSpecs").value.trim(),
+    price: Number(document.getElementById("fPrice").value || 0),
+    warranty: document.getElementById("fWarranty").value,
+    status: document.getElementById("fStatus").value,
+    location: document.getElementById("fLocation").value.trim(),
+    assignee: old ? old.assignee : ""
   };
 
   if (id) {
-    const idx = db.assets.findIndex(a => a.id === id);
-    db.assets[idx] = payload;
+    const idx = state.assets.findIndex(x => x.id === id);
+    state.assets[idx] = item;
+    showToast(`Đã cập nhật thiết bị ${item.tag}`);
   } else {
-    db.assets.unshift(payload);
+    state.assets.unshift(item);
+    showToast(`Đã thêm thiết bị ${item.tag}`);
   }
-  saveDB();
-  closeModals();
-  switchView("assets");
+  saveState();
+  closeAllOverlays();
+  switchTab("assets");
 });
 
-// Checkout / Checkin Workflow chuẩn Snipe-IT
-window.openCheckModal = function (assetId, type) {
-  const asset = db.assets.find(a => a.id === assetId);
-  if (!asset) return;
+// ASSIGN / CHECKIN MODAL
+window.openAssignModal = function (assetId, mode) {
+  closeAllOverlays();
+  const a = state.assets.find(x => x.id === assetId);
+  if (!a) return;
 
-  document.getElementById("checkAssetId").value = assetId;
-  document.getElementById("checkActionType").value = type;
-  document.getElementById("checkNote").value = "";
-  document.getElementById("checkAssetInfo").textContent = `Thiết bị: [${asset.tag}] ${asset.name} - ${asset.model}`;
+  document.getElementById("assignAssetId").value = assetId;
+  document.getElementById("assignMode").value = mode;
+  document.getElementById("assignNote").value = "";
+  document.getElementById("assignTargetInfo").textContent = `${a.tag} — ${a.name} (SN: ${a.serial})`;
 
-  const userGroup = document.getElementById("checkoutUserGroup");
-  const submitBtn = document.getElementById("checkSubmitBtn");
-
-  if (type === "checkout") {
-    document.getElementById("checkModalTitle").textContent = "Bàn giao Tài sản (Checkout)";
-    userGroup.classList.remove("hidden");
-    submitBtn.textContent = "Xác nhận Bàn giao";
-    document.getElementById("checkUserSelect").innerHTML = db.people
-      .map(p => `<option value="${esc(p.name)}">${esc(p.name)} (${esc(p.dept)})</option>`)
+  const personField = document.getElementById("assignPersonField");
+  if (mode === "checkout") {
+    document.getElementById("assignModalTitle").textContent = "Bàn giao thiết bị cho nhân sự";
+    personField.classList.remove("hidden");
+    document.getElementById("assignPersonSelect").innerHTML = state.people
+      .map(p => `<option value="${esc(p.name)}">${esc(p.name)} — ${esc(p.dept)}</option>`)
       .join("");
   } else {
-    document.getElementById("checkModalTitle").textContent = `Thu hồi Tài sản từ ${asset.assignedTo} (Checkin)`;
-    userGroup.classList.add("hidden");
-    submitBtn.textContent = "Xác nhận Thu hồi về kho";
+    document.getElementById("assignModalTitle").textContent = `Thu hồi thiết bị từ ${a.assignee}`;
+    personField.classList.add("hidden");
   }
-
-  document.getElementById("checkModal").classList.remove("hidden");
+  document.getElementById("assignModal").classList.remove("hidden");
 };
 
-document.getElementById("checkForm").addEventListener("submit", (e) => {
+document.getElementById("assignForm").addEventListener("submit", (e) => {
   e.preventDefault();
-  const assetId = document.getElementById("checkAssetId").value;
-  const type = document.getElementById("checkActionType").value;
-  const note = document.getElementById("checkNote").value.trim();
-  const asset = db.assets.find(a => a.id === assetId);
-  if (!asset) return;
+  const assetId = document.getElementById("assignAssetId").value;
+  const mode = document.getElementById("assignMode").value;
+  const note = document.getElementById("assignNote").value.trim();
+  const a = state.assets.find(x => x.id === assetId);
+  if (!a) return;
 
   const now = new Date().toLocaleString("vi-VN", { hour12: false }).slice(0, 16);
 
-  if (type === "checkout") {
-    const user = document.getElementById("checkUserSelect").value;
-    asset.assignedTo = user;
-    asset.status = "Deployed";
-    db.logs.unshift({
-      time: now,
-      action: "Checkout",
-      target: `${asset.tag} (${asset.name})`,
-      person: user,
-      note: note || "Bàn giao thiết bị"
+  if (mode === "checkout") {
+    const person = document.getElementById("assignPersonSelect").value;
+    a.assignee = person;
+    a.status = "In Use";
+    state.logs.unshift({
+      id: "log-" + Date.now(),
+      assetId: a.id,
+      type: "checkout",
+      title: `Bàn giao ${a.tag} cho ${person}`,
+      note: note || "Bàn giao sử dụng",
+      time: now
     });
+    showToast(`Đã bàn giao ${a.tag} cho ${person}`);
   } else {
-    const prevUser = asset.assignedTo;
-    asset.assignedTo = "";
-    asset.status = "Ready to Deploy";
-    db.logs.unshift({
-      time: now,
-      action: "Checkin",
-      target: `${asset.tag} (${asset.name})`,
-      person: prevUser,
-      note: note || "Thu hồi thiết bị về kho"
+    const prev = a.assignee;
+    a.assignee = "";
+    a.status = "Available";
+    state.logs.unshift({
+      id: "log-" + Date.now(),
+      assetId: a.id,
+      type: "checkin",
+      title: `Thu hồi ${a.tag} từ ${prev} về kho`,
+      note: note || "Đã kiểm tra tình trạng tốt",
+      time: now
     });
+    showToast(`Đã thu hồi ${a.tag} về kho`);
   }
-
-  saveDB();
-  closeModals();
+  saveState();
+  closeAllOverlays();
 });
 
-// QR Generator
-window.showQR = function (assetId) {
-  const asset = db.assets.find(a => a.id === assetId);
-  if (!asset) return;
-
-  const container = document.getElementById("qrcodeContainer");
-  container.innerHTML = "";
-  if (typeof QRCode !== "undefined") {
-    new QRCode(container, {
-      text: `TAG:${asset.tag}|SN:${asset.serial}|MODEL:${asset.model}`,
-      width: 110,
-      height: 110
-    });
-  } else {
-    container.textContent = `[QR: ${asset.tag}]`;
-  }
-
-  document.getElementById("qrTagText").textContent = asset.tag;
-  document.getElementById("qrModelText").textContent = asset.model;
-  document.getElementById("qrSerialText").textContent = `S/N: ${asset.serial}`;
-  document.getElementById("qrModal").classList.remove("hidden");
-};
-
-// Other Modals
+// PEOPLE & LICENSES MODALS
 window.openPersonModal = () => document.getElementById("personModal").classList.remove("hidden");
-window.openAccessoryModal = () => document.getElementById("accessoryModal").classList.remove("hidden");
 window.openLicenseModal = () => document.getElementById("licenseModal").classList.remove("hidden");
 
 document.getElementById("personForm").addEventListener("submit", (e) => {
   e.preventDefault();
-  db.people.push({
-    id: "p" + Date.now(),
-    name: document.getElementById("pName").value.trim(),
-    email: document.getElementById("pEmail").value.trim(),
-    dept: document.getElementById("pDept").value.trim()
+  state.people.push({
+    id: "usr-" + Date.now(),
+    name: document.getElementById("pFullName").value.trim(),
+    role: document.getElementById("pRole").value.trim(),
+    dept: document.getElementById("pDept").value.trim(),
+    email: document.getElementById("pEmail").value.trim()
   });
   e.target.reset();
-  saveDB();
-  closeModals();
-});
-
-document.getElementById("accessoryForm").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const qty = Number(document.getElementById("accQty").value);
-  db.accessories.push({
-    id: "acc" + Date.now(),
-    name: document.getElementById("accName").value.trim(),
-    category: document.getElementById("accCat").value.trim(),
-    total: qty,
-    remaining: qty
-  });
-  e.target.reset();
-  saveDB();
-  closeModals();
+  saveState();
+  closeAllOverlays();
+  showToast("Đã thêm nhân sự mới");
 });
 
 document.getElementById("licenseForm").addEventListener("submit", (e) => {
   e.preventDefault();
-  db.licenses.push({
-    id: "lic" + Date.now(),
-    name: document.getElementById("licName").value.trim(),
-    key: document.getElementById("licKey").value.trim(),
-    seats: Number(document.getElementById("licSeats").value),
-    expiry: document.getElementById("licExp").value
+  state.licenses.push({
+    id: "lic-" + Date.now(),
+    name: document.getElementById("lName").value.trim(),
+    key: document.getElementById("lKey").value.trim(),
+    used: Number(document.getElementById("lUsed").value),
+    total: Number(document.getElementById("lTotal").value),
+    expiry: document.getElementById("lExpiry").value
   });
   e.target.reset();
-  saveDB();
-  closeModals();
+  saveState();
+  closeAllOverlays();
+  showToast("Đã thêm bản quyền phần mềm");
 });
 
 window.deleteAsset = function (id) {
-  if (confirm("Xóa tài sản này?")) {
-    db.assets = db.assets.filter(a => a.id !== id);
-    saveDB();
+  if (confirm("Xóa thiết bị này khỏi hệ thống?")) {
+    state.assets = state.assets.filter(a => a.id !== id);
+    saveState();
+    closeAllOverlays();
+    showToast("Đã xóa thiết bị");
   }
 };
 
-window.deleteItem = function (collection, id) {
-  if (confirm("Xác nhận xóa mục này?")) {
-    db[collection] = db[collection].filter(x => x.id !== id);
-    saveDB();
+window.deletePerson = function (id) {
+  if (confirm("Xóa nhân sự này?")) {
+    state.people = state.people.filter(p => p.id !== id);
+    saveState();
   }
 };
 
-// Export CSV
-document.getElementById("btnExportCSV").addEventListener("click", () => {
-  const headers = ["AssetTag", "TenThietBi", "Serial", "Model", "TrangThai", "NguoiSuDung", "GhiChu"];
-  const rows = db.assets.map(a => [a.tag, a.name, a.serial, a.model, a.status, a.assignedTo, a.notes]
+window.deleteLicense = function (id) {
+  if (confirm("Xóa bản quyền này?")) {
+    state.licenses = state.licenses.filter(l => l.id !== id);
+    saveState();
+  }
+};
+
+// FILTER EVENTS
+document.querySelectorAll("#statusFilterPills .pill").forEach(pill => {
+  pill.addEventListener("click", () => {
+    document.querySelectorAll("#statusFilterPills .pill").forEach(p => p.classList.remove("active"));
+    pill.classList.add("active");
+    currentStatusFilter = pill.dataset.status;
+    renderAssetsTable();
+  });
+});
+
+document.getElementById("categoryFilter").addEventListener("change", renderAssetsTable);
+document.getElementById("globalSearchInput").addEventListener("input", () => {
+  switchTab("assets");
+  renderAssetsTable();
+});
+
+// EXPORT CSV & RESET
+document.getElementById("btnExportAll").addEventListener("click", () => {
+  const headers = ["AssetTag", "TenThietBi", "DanhMuc", "Serial", "CauHinh", "NguoiSuDung", "TrangThai", "NguyenGia", "BaoHanh"];
+  const rows = state.assets.map(a => [a.tag, a.name, a.category, a.serial, a.specs, a.assignee, a.status, a.price, a.warranty]
     .map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(","));
   const csv = "\uFEFF" + [headers.join(","), ...rows].join("\n");
   const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
   const link = document.createElement("a");
   link.href = URL.createObjectURL(blob);
-  link.download = `SnipeIT_Assets_${new Date().toISOString().slice(0, 10)}.csv`;
+  link.download = `VFC_IT_Assets_${new Date().toISOString().slice(0, 10)}.csv`;
   link.click();
 });
 
-// Search & Filter listeners
-document.getElementById("globalSearch").addEventListener("input", () => {
-  switchView("assets");
-  renderAssets();
-});
-document.getElementById("assetStatusFilter").addEventListener("change", renderAssets);
-
-document.getElementById("btnResetDemo").addEventListener("click", () => {
-  if (confirm("Khôi phục toàn bộ dữ liệu mẫu ban đầu?")) {
-    db = JSON.parse(JSON.stringify(INITIAL_DATA));
-    saveDB();
+document.getElementById("btnResetData").addEventListener("click", () => {
+  if (confirm("Khôi phục lại dữ liệu mẫu mặc định?")) {
+    state = JSON.parse(JSON.stringify(SEED_DATA));
+    saveState();
+    showToast("Đã khôi phục dữ liệu mẫu");
   }
 });
 
